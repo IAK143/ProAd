@@ -97,8 +97,9 @@ export default function App() {
 
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">What should we call you?</label>
+                <label htmlFor="userName" className="block text-sm font-medium text-slate-700 mb-2">What should we call you?</label>
                 <input
+                  id="userName"
                   type="text"
                   placeholder="e.g. Alex"
                   value={userName}
@@ -147,12 +148,13 @@ export default function App() {
                   {['violet', 'rose', 'emerald'].map(t => (
                     <button
                       key={t}
+                      aria-label={`Select ${t} theme`}
                       onClick={() => setTheme(t)}
-                      className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
+                      className={`w-12 h-12 rounded-full flex items-center justify-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-400 ${
                         t === 'violet' ? 'bg-violet-500' : t === 'rose' ? 'bg-rose-500' : 'bg-emerald-500'
                       } ${theme === t ? 'ring-4 ring-offset-2 ring-slate-300 scale-110' : 'hover:scale-105'}`}
                     >
-                      {theme === t && <Check className="w-5 h-5 text-white" />}
+                      {theme === t && <Check className="w-5 h-5 text-white" aria-hidden="true" />}
                     </button>
                   ))}
                 </div>
@@ -183,9 +185,10 @@ export default function App() {
               </div>
               <button
                 onClick={() => setShowPremium(true)}
-                className="p-2 rounded-full bg-amber-100 text-amber-600 hover:bg-amber-200 transition-colors shadow-sm"
+                aria-label="Upgrade to premium"
+                className="p-2 rounded-full bg-amber-100 text-amber-600 hover:bg-amber-200 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-400"
               >
-                <Crown className="w-6 h-6" />
+                <Crown className="w-6 h-6" aria-hidden="true" />
               </button>
             </div>
 
@@ -307,9 +310,10 @@ export default function App() {
             >
               <button
                 onClick={() => setShowPremium(false)}
-                className="absolute top-4 right-4 z-20 p-2 bg-black/5 hover:bg-black/10 rounded-full transition-colors"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 z-20 p-2 bg-black/5 hover:bg-black/10 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-400"
               >
-                <X className="w-5 h-5 text-slate-800" />
+                <X className="w-5 h-5 text-slate-800" aria-hidden="true" />
               </button>
 
               <div className="bg-gradient-to-b from-amber-50 to-white rounded-[22px] p-6 pt-8 text-center border border-amber-100">
